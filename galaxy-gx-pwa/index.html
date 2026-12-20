@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff2a6d" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Galaxy GX Mobile</title>
+  <style>
+    :root {
+      --bg: #05050f;
+      --card: rgba(20, 15, 42, 0.9);
+      --border: rgba(168, 85, 247, 0.35);
+      --accent: #ff2a6d;
+      --accent2: #00f5d4;
+      --text: #f5f2ff;
+      --muted: #a296c9;
+    }
+    body.light {
+      --bg: #f3f1fb;
+      --card: rgba(255, 255, 255, 0.95);
+      --border: rgba(123, 44, 191, 0.22);
+      --text: #18122e;
+      --muted: #5d537e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 10%, #240d4a 0%, transparent 45%),
+                  radial-gradient(circle at 85% 75%, #092442 0%, transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      padding: 16px 16px 96px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: 0.4px; }
+    .brand span { color: var(--accent2); }
+    .btn-sm {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 0 18px rgba(255, 42, 109, 0.22);
+      margin-bottom: 14px;
+    }
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      padding: 6px 8px;
+    }
+    .search-box button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .engine-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active { border-color: var(--accent2); color: var(--accent2); }
+    h3 { font-size: 13px; color: var(--accent2); margin: 14px 0 8px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tile .ico { font-size: 22px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .flow-row { display: flex; gap: 8px; margin-top: 8px; }
+    .flow-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      color: var(--text);
+    }
+    .flow-item {
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      word-break: break-word;
+    }
+    /* Fast Action Button (FAB) */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #7b2cbf);
+      color: #fff;
+      border: 2px solid var(--accent2);
+      font-size: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      cursor: pointer;
+      z-index: 20;
+    }
+    .fab-menu {
+      position: fixed;
+      right: 18px;
+      bottom: 88px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 20;
+    }
+    .fab-menu.open { display: flex; }
+    .fab-menu a, .fab-menu button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--accent2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-decoration: none;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">🌌 Galaxy <span>GX</span></div>
+    <button class="btn-sm" onclick="document.body.classList.toggle('light')">☀️ / 🌙</button>
+  </header>
+
+  <form class="search-box" onsubmit="event.preventDefault(); goSearch();">
+    <input id="q" type="text" placeholder="Pesquise no Google ou digite URL..." autocomplete="off" />
+    <button type="submit">Ir</button>
+  </form>
+
+  <div class="engine-row">
+    <button class="chip active" data-engine="google" onclick="setEngine(this)">Google</button>
+    <button class="chip" data-engine="ddg" onclick="setEngine(this)">DuckDuckGo</button>
+    <button class="chip" data-engine="yt" onclick="setEngine(this)">YouTube</button>
+    <button class="chip" data-engine="wiki" onclick="setEngine(this)">Wikipedia</button>
+  </div>
+
+  <h3>GX Corner & Atalhos</h3>
+  <div class="grid">
+    <a class="tile" href="https://gxcorner.games/" target="_blank" rel="noopener"><span class="ico">🎮</span>GX Corner</a>
+    <a class="tile" href="https://www.youtube.com" target="_blank" rel="noopener"><span class="ico">▶️</span>YouTube</a>
+    <a class="tile" href="https://discord.com/app" target="_blank" rel="noopener"><span class="ico">💬</span>Discord</a>
+    <a class="tile" href="https://web.whatsapp.com" target="_blank" rel="noopener"><span class="ico">📱</span>WhatsApp</a>
+    <a class="tile" href="https://open.spotify.com" target="_blank" rel="noopener"><span class="ico">🎵</span>Spotify</a>
+    <a class="tile" href="https://chatgpt.com" target="_blank" rel="noopener"><span class="ico">✨</span>AI</a>
+  </div>
+
+  <h3>Flow (Notas & Links rápidos)</h3>
+  <div class="card">
+    <div class="flow-row">
+      <input id="flowInput" type="text" placeholder="Enviar nota ou link para o Flow..." />
+      <button class="btn-sm" onclick="addFlow()">Enviar</button>
+    </div>
+    <div id="flowList"></div>
+  </div>
+
+  <div class="fab-menu" id="fabMenu">
+    <button onclick="document.getElementById('q').focus(); toggleFab();">🔎 Nova busca</button>
+    <a href="https://gxcorner.games/" target="_blank" rel="noopener">🕹️ Jogos grátis</a>
+    <button onclick="clearFlow(); toggleFab();">🗑️ Limpar Flow</button>
+  </div>
+  <button class="fab" onclick="toggleFab()">⚡</button>
+
+  <script>
+    let engine = 'google';
+    function setEngine(el) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      engine = el.dataset.engine;
+    }
+
+    function goSearch() {
+      const raw = document.getElementById('q').value.trim();
+      if (!raw) return;
+      let url;
+      if (/^https?:\/\//i.test(raw)) url = raw;
+      else if (raw.includes('.') && !raw.includes(' ')) url = 'https://' + raw;
+      else {
+        const enc = encodeURIComponent(raw);
+        if (engine === 'ddg') url = `https://duckduckgo.com/?q=${enc}`;
+        else if (engine === 'yt') url = `https://www.youtube.com/results?search_query=${enc}`;
+        else if (engine === 'wiki') url = `https://pt.wikipedia.org/wiki/Especial:Pesquisar?search=${enc}`;
+        else url = `https://www.google.com/search?q=${enc}`;
+      }
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function toggleFab() {
+      document.getElementById('fabMenu').classList.toggle('open');
+    }
+
+    const FLOW_KEY = 'galaxy_gx_flow_v1';
+    function loadFlow() {
+      const items = JSON.parse(localStorage.getItem(FLOW_KEY) || '[]');
+      const box = document.getElementById('flowList');
+      box.innerHTML = items.map(t => `<div class="flow-item">${t.replace(/</g, '&lt;')}</div>`).join('');
+    }
+    function addFlow() {
+      const inp = document.getElementById('flowInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      const items = JSON.parse(localStorage.getItem(FLOW_KEY) || '[]');
+      items.unshift(val);
+      localStorage.setItem(FLOW_KEY, JSON.stringify(items.slice(0, 20)));
+      inp.value = '';
+      loadFlow();
+    }
+    function clearFlow() {
+      localStorage.removeItem(FLOW_KEY);
+      loadFlow();
+    }
+    loadFlow();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>

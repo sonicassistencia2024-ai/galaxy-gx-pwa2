@@ -1,0 +1,18 @@
+﻿{
+  "name": "Galaxy GX Browser",
+  "short_name": "Galaxy GX",
+  "description": "Navegador GX Mobile com tema Galáxia, FAB, Flow e GX Corner",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05050f",
+  "theme_color": "#ff2a6d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
